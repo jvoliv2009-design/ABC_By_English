@@ -1,0 +1,300 @@
+
+// ======================================================
+// ABC BY ENGLISH — SCRIPT PRINCIPAL
+// Responsável pelo conteúdo dinâmico e interações do site
+// ======================================================
+
+const c = conteudo;
+const $ = id => document.getElementById(id);
+
+// ------------------------------------------------------
+// CORES DO SITE
+// ------------------------------------------------------
+
+const root = document.documentElement.style;
+
+root.setProperty('--principal', c.cores.principal || '#17245C');
+root.setProperty('--destaque', c.cores.destaque || '#C52B35');
+root.setProperty('--fundo', c.cores.fundo || '#FFFFFF');
+root.setProperty('--texto', c.cores.texto || '#30364A');
+
+// ------------------------------------------------------
+// FUNÇÕES AUXILIARES
+// ------------------------------------------------------
+
+const esc = valor =>
+  String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[caractere]);
+
+const foto = imagem => {
+  const classe = imagem?.includes('foto-professora')
+    ? ' foto-professora'
+    : imagem?.includes('foto-livro')
+      ? ' foto-livro'
+      : imagem?.includes('foto-curso')
+        ? ' foto-curso'
+        : '';
+
+  return `
+    <div class="foto${classe}"
+      ${imagem ? `style="background-image:url('${esc(imagem)}')"` : ''}
+      role="img"
+      aria-label="Imagem ilustrativa do ABC By English">
+    </div>
+  `;
+};
+
+// ------------------------------------------------------
+// IDENTIDADE E LOGO
+// ------------------------------------------------------
+
+document.title = `${c.marca} | Aulas de inglês`;
+
+$('nomeMarca').textContent = c.marca;
+
+const logo = $('logo');
+const logoFallback = $('logoFallback');
+
+logo.onload = () => {
+  logo.classList.remove('sem-logo');
+  logoFallback.hidden = true;
+};
+
+logo.onerror = () => {
+  logo.classList.add('sem-logo');
+  logoFallback.hidden = false;
+};
+
+logo.src = c.logo || 'assets/img/logo-abc.png';
+
+// ------------------------------------------------------
+// APRESENTAÇÃO PRINCIPAL
+// ------------------------------------------------------
+
+$('selo1').textContent = c.modalidade;
+$('selo2').textContent =
+  `Para crianças a partir de ${c.idadeMinima} anos`;
+
+$('frase').textContent = c.frasePrincipal;
+$('desc').textContent = c.descricaoPrincipal;
+
+const hero = $('heroImg');
+
+if (c.imagemDestaque) {
+  const imagem = new Image();
+
+  imagem.onload = () => {
+    hero.style.backgroundImage =
+      `linear-gradient(rgba(15,25,65,.04), rgba(15,25,65,.04)), url("${c.imagemDestaque}")`;
+    hero.style.backgroundPosition = 'center 28%';
+    $('heroPlaceholder').hidden = true;
+  };
+
+  imagem.src = c.imagemDestaque;
+}
+
+// ------------------------------------------------------
+// NOSSA HISTÓRIA
+// ------------------------------------------------------
+
+$('histTitulo').textContent = c.historia.titulo;
+
+$('histBlocos').innerHTML =
+  (c.historia.foto
+    ? `<div class="card">${foto(c.historia.foto)}</div>`
+    : '') +
+
+  (c.historia.blocos || []).map(bloco => `
+    <article class="card">
+      <h3>${esc(bloco.titulo)}</h3>
+      <p>${esc(bloco.texto)}</p>
+    </article>
+  `).join('');
+
+// ------------------------------------------------------
+// MATERIAIS
+// ------------------------------------------------------
+
+$('listaMateriais').innerHTML =
+  (c.materiais || []).map(material => `
+    <article class="card">
+      ${foto(material.imagem)}
+
+      <h3>${esc(material.nome)}</h3>
+
+      ${material.descricao ? `<p>${esc(material.descricao)}</p>` : ''}
+      ${material.contribuicao ? `<p class="small"><strong>Como contribui:</strong> ${esc(material.contribuicao)}</p>` : ''}
+    </article>
+  `).join('');
+
+// ------------------------------------------------------
+// CURSOS
+// ------------------------------------------------------
+
+$('listaCursos').innerHTML =
+  (c.cursos || []).map(curso => `
+    <article class="card">
+      ${foto(curso.imagem)}
+
+      <h3>${esc(curso.nome)}</h3>
+
+      <span class="tag">
+        ${esc(curso.idade)} · Online
+      </span>
+
+      <p>${esc(curso.descricao)}</p>
+
+      <ul>
+        ${(curso.conteudos || []).map(item =>
+          `<li>${esc(item)}</li>`
+        ).join('')}
+      </ul>
+
+      <p class="small">
+        ${esc(curso.informacoes)}
+      </p>
+
+      <a class="btn zap"
+         data-zap
+         data-curso="${esc(curso.nome)}"
+         target="_blank"
+         rel="noopener">
+         Tenho interesse
+      </a>
+    </article>
+  `).join('');
+
+// ------------------------------------------------------
+// CONTATO
+// ------------------------------------------------------
+
+$('contTitulo').textContent = c.contato.titulo;
+$('contTexto').textContent = c.contato.texto;
+
+$('insta').href = c.contato.instagram;
+
+// ------------------------------------------------------
+// RODAPÉ
+// ------------------------------------------------------
+
+$('rodape').textContent =
+  `© ${new Date().getFullYear()} ${c.marca} · Todos os direitos reservados.`;
+
+// ------------------------------------------------------
+// WHATSAPP
+// ------------------------------------------------------
+
+const numero = String(
+  c.contato.whatsappNumero || ''
+).replace(/\D/g, '');
+
+document.querySelectorAll('[data-zap]').forEach(botao => {
+
+  let mensagem = c.contato.mensagemWhatsApp || '';
+
+  if (botao.dataset.curso) {
+    mensagem +=
+      ` Tenho interesse no curso: ${botao.dataset.curso}.`;
+  }
+
+  if (numero) {
+    botao.href =
+      `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+  } else {
+    botao.removeAttribute('href');
+    botao.addEventListener('click', () => {
+      alert('Configure o número do WhatsApp no arquivo conteudo.js.');
+    });
+  }
+
+});
+
+// ------------------------------------------------------
+// MENU PARA CELULAR
+// ------------------------------------------------------
+
+const menu = document.querySelector('.burger');
+
+if (menu) {
+  menu.addEventListener('click', () => {
+    const aberto = document.body.classList.toggle('menu-aberto');
+    menu.setAttribute('aria-expanded', String(aberto));
+    menu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  });
+
+  document.querySelectorAll('.topo nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.body.classList.remove('menu-aberto');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', 'Abrir menu');
+    });
+  });
+}
+
+// ------------------------------------------------------
+// ANIMAÇÕES AO ROLAR A PÁGINA
+// ------------------------------------------------------
+
+const elementos = document.querySelectorAll('.card, .sec h2');
+
+elementos.forEach(elemento => {
+  elemento.classList.add('rev');
+});
+
+if ('IntersectionObserver' in window) {
+
+  const observador = new IntersectionObserver(
+    entradas => {
+      entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('on');
+          observador.unobserve(entrada.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.rev').forEach(elemento => {
+    observador.observe(elemento);
+  });
+
+} else {
+  document.querySelectorAll('.rev').forEach(elemento => {
+    elemento.classList.add('on');
+  });
+}
+
+
+/* ------------------------------------------------------
+   FEEDBACK — prepara a mensagem para envio pelo WhatsApp
+------------------------------------------------------ */
+const feedbackForm = $('feedbackForm');
+
+if (feedbackForm) {
+  feedbackForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    if (!numero) {
+      alert('Configure o número do WhatsApp no arquivo conteudo.js.');
+      return;
+    }
+
+    const nome = $('feedbackNome').value.trim();
+    const nota = $('feedbackNota').value;
+    const mensagem = $('feedbackMensagem').value.trim();
+
+    const texto = `Olá! Gostaria de deixar um feedback sobre o ABC By English.\n\nNome: ${nome}\nAvaliação: ${nota}\nComentário: ${mensagem}`;
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+}
+
+/* Ano automático nas páginas legais */
+const ano = $('year');
+if (ano) ano.textContent = new Date().getFullYear();

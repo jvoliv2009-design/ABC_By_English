@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ABC By English | Aulas de inglês online</title>
+
+  <meta
+    name="description"
+    content="Aulas de inglês 100% online para crianças a partir de 9 anos. Conheça a professora, os materiais e os cursos do ABC By English."
+  >
+
+  <meta property="og:title" content="ABC By English">
+  <meta
+    property="og:description"
+    content="Aulas de inglês 100% online para crianças a partir de 9 anos."
+  >
+
+  <meta name="theme-color" content="#17245C">
+
+  <!-- FONTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==============================================
+       CABEÇALHO E LOGO
+       ============================================== -->
+
+  <header class="topo">
+
+    <a href="#inicio" class="marca">
+
+      <!-- ESPAÇO PARA A LOGO OFICIAL -->
+      <img
+        id="logo"
+        src="imagens/logo.jpeg"
+        alt="Logo ABC By English"
+      >
+
+      <!-- APARECE ENQUANTO NÃO HOUVER UMA LOGO -->
+      <span id="logoFallback" class="logo-fallback" hidden>
+        ABC
+      </span>
+
+      <span id="nomeMarca">ABC By English</span>
+
+    </a>
+
+    <button
+      class="burger"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <nav aria-label="Menu principal">
+
+      <a href="#historia">Nossa História</a>
+
+      <a href="#materiais">Materiais</a>
+
+      <a href="#cursos">Cursos</a>
+
+      <a href="#video">Apresentação</a>
+
+      <a href="#contato">Contato</a>
+
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <!-- ==============================================
+         APRESENTAÇÃO PRINCIPAL
+         ============================================== -->
+
+    <section id="inicio" class="hero">
+
+      <div class="hero-txt">
+
+        <div class="selos">
+
+          <span id="selo1"></span>
+
+          <span id="selo2"></span>
+
+        </div>
+
+        <h1 id="frase"></h1>
+
+        <p id="desc"></p>
+
+        <div class="botoes">
+
+          <a class="btn" href="#cursos">
+            Conheça nossos cursos
+          </a>
+
+          <a
+            class="btn zap"
+            data-zap
+            target="_blank"
+            rel="noopener"
+          >
+            Fale conosco pelo WhatsApp
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- ESPAÇO PARA FOTO PRINCIPAL -->
+
+      <div class="hero-img" id="heroImg">
+
+        <span id="heroPlaceholder">
+          Espaço para imagem principal
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================================
+         NOSSA HISTÓRIA
+         ============================================== -->
+
+    <section id="historia" class="sec alt">
+
+      <h2 id="histTitulo">Nossa História</h2>
+
+      <div id="histBlocos" class="grade"></div>
+
+    </section>
+
+
+    <!-- ==============================================
+         MATERIAIS UTILIZADOS
+         ============================================== -->
+
+    <section id="materiais" class="sec">
+
+      <h2>Materiais que utilizamos</h2>
+
+      <div id="listaMateriais" class="grade"></div>
+
+    </section>
+
+
+    <!-- ==============================================
+         CURSOS
+         ============================================== -->
+
+    <section id="cursos" class="sec alt">
+
+      <h2>Nossos Cursos</h2>
+
+      <div id="listaCursos" class="grade"></div>
+
+    </section>
+
+
+    <!-- ==============================================
+         VÍDEO DE APRESENTAÇÃO
+         ============================================== -->
+
+    <section id="video" class="sec video-section">
+
+      <div class="video-wrap">
+
+        <p class="sobretitulo">
+          CONHEÇA O ABC BY ENGLISH
+        </p>
+
+        <h2>Vídeo de apresentação</h2>
+
+        <div class="video-box">
+
+          <!-- ESPAÇO RESERVADO PARA O VÍDEO -->
+
+          <div
+            id="videoPlaceholder"
+            class="video-placeholder"
+          >
+
+            <span class="play-icon" aria-hidden="true">
+              ▶
+            </span>
+
+            <strong>
+              Espaço reservado para o vídeo
+            </strong>
+
+            <span>
+              O vídeo de apresentação poderá ser colocado aqui.
+            </span>
+
+          </div>
+
+
+          <!-- QUANDO TIVERMOS O VÍDEO, ELE SERÁ COLOCADO AQUI -->
+
+          <iframe
+            id="videoFrame"
+            title="Vídeo de apresentação do ABC By English"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            hidden
+          ></iframe>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- AVALIAÇÃO E FEEDBACK -->
+    <section id="feedback" class="sec feedback-section">
+      <div class="feedback-wrap">
+        <p class="sobretitulo">SUA OPINIÃO É IMPORTANTE</p>
+        <h2>Conte como foi sua experiência</h2>
+        <p class="centro feedback-intro">Deixe sua avaliação ou envie uma sugestão para a Teacher Larissa.</p>
+        <form id="feedbackForm" class="feedback-form">
+          <label for="feedbackNome">Seu nome</label>
+          <input id="feedbackNome" name="nome" type="text" maxlength="80" placeholder="Como podemos chamar você?" required>
+          <label for="feedbackNota">Sua avaliação</label>
+          <select id="feedbackNota" name="nota" required>
+            <option value="">Selecione uma nota</option>
+            <option value="5 estrelas">★★★★★ — Excelente</option>
+            <option value="4 estrelas">★★★★ — Muito bom</option>
+            <option value="3 estrelas">★★★ — Bom</option>
+            <option value="2 estrelas">★★ — Pode melhorar</option>
+            <option value="1 estrela">★ — Precisa melhorar</option>
+          </select>
+          <label for="feedbackMensagem">Comentário ou sugestão</label>
+          <textarea id="feedbackMensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Escreva sua opinião..." required></textarea>
+          <button class="btn" type="submit">Enviar feedback pelo WhatsApp</button>
+          <p class="feedback-aviso">Ao enviar, o WhatsApp será aberto com sua mensagem pronta. Ela só será enviada quando você confirmar no aplicativo.</p>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         CONTATO
+         ============================================== -->
+
+    <section id="contato" class="sec contato">
+
+      <h2 id="contTitulo">Entre em contato</h2>
+
+      <p id="contTexto" class="centro"></p>
+
+      <div class="botoes centro">
+
+        <a
+          class="btn zap"
+          data-zap
+          target="_blank"
+          rel="noopener"
+        >
+          WhatsApp
+        </a>
+
+        <a
+          class="btn btn-instagram"
+          id="insta"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          Instagram
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==============================================
+       RODAPÉ E DOCUMENTOS LEGAIS
+       ============================================== -->
+
+  <footer class="rodape">
+
+    <p id="rodape"></p>
+
+    <nav
+      class="links-legais"
+      aria-label="Links legais"
+    >
+
+      <a href="politica-de-privacidade.html">
+        Política de Privacidade
+      </a>
+
+      <span aria-hidden="true">·</span>
+
+      <a href="termos-de-uso.html">
+        Termos de Uso
+      </a>
+
+    </nav>
+
+  </footer>
+
+
+  <!-- ==============================================
+       BOTÃO FLUTUANTE DO WHATSAPP
+       ============================================== -->
+
+  <a
+    class="flutuante zap"
+    data-zap
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar pelo WhatsApp"
+  >
+
+    <svg
+      viewBox="0 0 32 32"
+      width="30"
+      height="30"
+      fill="#fff"
+      aria-hidden="true"
+    >
+
+      <path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.3a10.7 10.7 0 1 1-5.6 19.8l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.7 10.7 0 0 1 16 5.3zm-4 5.2c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.6 3.8c.2.3 2.7 4.3 6.6 5.8 3.3 1.3 4 1 4.7.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5s-2.3-1.1-2.6-1.3c-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.2-2.9c-.3-.7-.6-.6-.9-.6z"/>
+
+    </svg>
+
+  </a>
+
+
+  <!-- ==============================================
+       ARQUIVOS JAVASCRIPT
+       ============================================== -->
+
+  <script src="conteudo.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

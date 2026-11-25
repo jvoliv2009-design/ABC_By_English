@@ -1,0 +1,57 @@
+// ============================================================
+// ARQUIVO DE EDIÇÃO — altere apenas os textos entre aspas "..."
+// Salve o arquivo e atualize o site para ver as mudanças.
+// ============================================================
+const conteudo = {
+  marca: "ABC By English",
+  logo: "imagens/logo.jpeg",
+  frasePrincipal: "Aprender inglês é algo importantíssimo, leve e capaz de transformar o seu futuro!",
+  descricaoPrincipal: "Aulas de inglês 100% online para crianças (a partir de 9 anos) e adultos, com uma proposta de aprendizado envolvente e educativo.",
+  modalidade: "Aulas 100% online",
+  idadeMinima: 9,
+  imagemDestaque: "imagens/", // opcional; se não existir, aparece um desenho
+
+  // CORES — troque pelos tons exatos do Instagram (códigos hexadecimais)
+  cores: {
+    principal: "#151E4F",   // cor da marca (provisória)
+    destaque: "#C52B21",    // cor de apoio (provisória)
+    fundo: "#FFFFFF",
+    texto: "#2E3440"
+  },
+
+  historia: {
+    titulo: "Nossa História",
+    blocos: [
+      { titulo: "Como surgiu o ABC By English", texto: "A ABC by English nasceu em 2008, do sonho de mãe e filha de transformar vidas com o inglês. Em 2022 assumi a escola com metodologia própria, mais natural e eficiente. Hoje é uma história de família, escrita por cada aluno." },
+      { titulo: "Quem é a professora", texto: "Sou a Teacher Larissa: Tenho mais 10 anos de experiência, estudei na Califórnia, formada em Administração com CAE. Assumi a ABC by English em 2022 para ensinar inglês de forma natural, prazerosa e transformadora." },
+      { titulo: "Missão", texto: "O propósito da ABC by English é preparar os alunos para aprender um dos principais idiomas do mundo." },
+      { titulo: "Metodologia", texto: "Nossa metodologia é inspirada no processo de como aprendemos a língua materna. Repetição: Repetir diversas vezes até o conteúdo ser absorvido. Associação: Associar o conteúdo a coisas do seu dia a dia. Construção: Construir novas frases com o que você aprendeu" }
+    ],
+    foto: "imagens/foto-professora.jpeg" // ex.: "images/professora.jpg"
+  },
+
+  // MATERIAIS — copie um bloco { } para adicionar; apague para remover
+  materiais: [
+    { nome: "livros online", imagem: "imagens/foto-livro.jpeg" },
+
+  ],
+
+  // CURSOS — copie um bloco { } para adicionar; apague para remover
+  cursos: [
+    {
+      nome: "ingles",
+      imagem: "imagens/foto-curso.jpeg",
+      descricao: "O curso de inglês da ABC by English é 100% online e ao vivo, com metodologia própria, prática e eficiente, que transforma o aprendizado em um processo natural, progressivo e prazeroso. As aulas podem ser 2 ou 3 vezes por semana, individuais ou em pequenos grupos. É voltado para crianças, adolescentes e adultos que desejam aprender inglês de forma sólida e eficaz. A metodologia funciona como uma verdadeira alfabetização de um segundo idioma: começa com palavras e expressões do dia a dia, amplia o vocabulário com contextos reais, ensina a formar frases, incentiva a conversação desde o início e desenvolve a autonomia para pensar em inglês.  Nossos alunos já alcançaram fluência por meio desse processo de aprendizagem!",
+      idade: "A partir de 9 anos",
+      informacoes: "Valores, horários e duração: a combinar com a professora." // edite quando quiser
+    },
+  ],
+
+  contato: {
+    titulo: "Fale conosco",
+    texto: "Venha conhecer nossos cursos! Fale com a professora e tire todas as suas dúvidas.",
+    whatsappNumero: "55 35 9840-9319", // ex.: "5535 " (55 + DDD + número, só números)
+    instagram: "https://www.instagram.com/abcbyenglish/",
+    mensagemWhatsApp: "Olá! Conheci o ABC By English pelo site e gostaria de saber mais sobre os cursos de inglês online para crianças. Poderia me passar mais informações?"
+  }
+};

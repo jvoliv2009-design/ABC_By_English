@@ -1,0 +1,30 @@
+ABC BY ENGLISH — VERSÃO ATUALIZADA
+
+ESTRUTURA
+- index.html: página principal
+- style.css: estilos e responsividade
+- script.js: interações, WhatsApp e feedback
+- conteudo.js: textos, imagens, cores e contato
+- imagens/: logo, professora, material e curso
+- politica-de-privacidade.html e termos-de-uso.html: páginas legais
+
+COMO TESTAR
+1. Extraia a pasta do ZIP.
+2. Abra index.html no navegador.
+3. Para publicar, envie todos os arquivos e a pasta imagens mantendo exatamente esta estrutura.
+
+AJUSTES INCLUÍDOS
+- Imagens fornecidas aplicadas ao site.
+- Foto da professora usada na apresentação principal e na seção de história.
+- Enquadramento das fotos ajustado para manter os elementos principais visíveis.
+- Botão "Voltar ao site" estilizado nas páginas legais.
+- Seção de feedback logo abaixo do vídeo.
+- O feedback abre o WhatsApp com a mensagem preenchida; o visitante ainda precisa confirmar o envio.
+- Corrigido o acionamento duplicado do menu móvel.
+- Corrigidos textos e espaços nas cores da marca.
+
+ATENÇÃO ANTES DE PUBLICAR
+- A imagem de destaque agora usa foto-professora.jpeg, pois não foi enviada uma imagem separada de destaque.
+- A seção de vídeo continua como espaço reservado: ainda é necessário inserir o link/incorporação do vídeo.
+- Política de Privacidade e Termos de Uso ainda contêm campos de confirmação/preenchimento. Revise os dados da responsável, contato, práticas reais, valores e regras antes de publicar.
+- Confira o número de WhatsApp no conteudo.js.
