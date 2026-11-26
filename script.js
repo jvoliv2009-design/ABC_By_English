@@ -107,7 +107,7 @@ $('histBlocos').innerHTML =
   (c.historia.blocos || []).map(bloco => `
     <article class="card">
       <h3>${esc(bloco.titulo)}</h3>
-      <p>${esc(bloco.texto)}</p>
+      <p class="${bloco.titulo.toLowerCase() === 'metodologia' ? 'texto-metodologia' : ''}">${esc(bloco.texto)}</p>
     </article>
   `).join('');
 
@@ -245,17 +245,43 @@ document.querySelectorAll('[data-zap]').forEach(botao => {
 // MENU PARA CELULAR
 // ------------------------------------------------------
 
+
+// ------------------------------------------------------
+// MENU RESPONSIVO — CELULAR E TELAS PEQUENAS
+// ------------------------------------------------------
+
 const menu = document.querySelector('.burger');
+const navegacao = document.querySelector('.topo nav');
 
-menu.addEventListener('click', () => {
-  document.body.classList.toggle('menu-aberto');
-});
+if (menu && navegacao) {
 
-document.querySelectorAll('nav a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.body.classList.remove('menu-aberto');
-  });
-});
+    menu.addEventListener('click', () => {
+
+        const aberto = document.body.classList.toggle('menu-aberto');
+
+        menu.setAttribute('aria-expanded', String(aberto));
+
+        menu.setAttribute(
+            'aria-label',
+            aberto ? 'Fechar menu' : 'Abrir menu'
+        );
+
+    });
+
+    navegacao.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            document.body.classList.remove('menu-aberto');
+
+            menu.setAttribute('aria-expanded', 'false');
+            menu.setAttribute('aria-label', 'Abrir menu');
+
+        });
+
+    });
+
+}
 
 // ------------------------------------------------------
 // ANIMAÇÕES AO ROLAR A PÁGINA
@@ -290,3 +316,15 @@ if ('IntersectionObserver' in window) {
     elemento.classList.add('on');
   });
 }
+// Fecha o menu mobile após selecionar uma opção
+document.querySelectorAll('.topo nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.body.classList.remove('menu-aberto');
+
+        const botao = document.querySelector('.burger');
+
+        if (botao) {
+            botao.setAttribute('aria-expanded', 'false');
+        }
+    });
+});

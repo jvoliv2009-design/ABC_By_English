@@ -9,7 +9,7 @@ const conteudo = {
   descricaoPrincipal: "Aulas de inglês 100% online para crianças a partir de 9 anos, adolescentes e adultos, com uma proposta de aprendizado envolvente e educativo.",
   modalidade: "Aulas 100% online",
   idadeMinima: 9,
-  imagemDestaque: "", // adicione aqui uma imagem de destaque quando desejar
+  imagemDestaque: "imagens/foto-principal.jpeg", // adicione aqui uma imagem de destaque quando desejar
 
   // CORES — troque pelos tons exatos do Instagram (códigos hexadecimais)
   cores: {
@@ -20,12 +20,12 @@ const conteudo = {
   },
 
   historia: {
-    titulo: "Nossa História",
+    titulo: "Sobre nós",
     blocos: [
-      { titulo: "Como surgiu o ABC By English", texto: "A ABC by English nasceu em 2008, do sonho de mãe e filha de transformar vidas com o inglês. Em 2022 assumi a escola com metodologia própria, mais natural e eficiente. Hoje é uma história de família, escrita por cada aluno." },
       { titulo: "Quem é a professora", texto: "Sou a Teacher Larissa: Tenho mais 10 anos de experiência, estudei na Califórnia, formada em Administração com CAE. Assumi a ABC by English em 2022 para ensinar inglês de forma natural, prazerosa e transformadora." },
-      { titulo: "Missão", texto: "O proposito da ABC by English é preparar a juventude para aprender uns dos principais idiomas do mundo" },
-      { titulo: "Metodologia", texto: "Nossa metodologia. É inspirada no processo de como aprendemos a língua materna.\n\n.Repetição: Repetir diversas vezes até o conteúdo ser absorvido.  .Associação: Associar o conteúdo a coisas do seu dia a dia. .Construção: Construir novas frases com o que você aprendeu" }
+      { titulo: "Como surgiu o ABC By English", texto: "A ABC by English nasceu em 2008, do sonho de mãe e filha de transformar vidas com o inglês. Em 2022 assumi a escola com metodologia própria, mais natural e eficiente. Hoje é uma história de família, escrita por cada aluno." },
+      { titulo: "Missão", texto: "Oferecer um ensino de língua inglesa de qualidade, acessível e significativo, promovendo o desenvolvimento dos alunos por meio de uma educação comprometida, humanizada e eficiente." },
+      { titulo: "Metodologia", texto: "Nossa metodologia é inspirada no processo de como aprendemos a língua materna.\n\nRepetição: Repetir diversas vezes até o conteúdo ser absorvido.\n\nAssociação: Associar o conteúdo a coisas do seu dia a dia.\n\nConstrução: Construir novas frases com o que você aprendeu." }
     ],
     foto: "imagens/foto-professora.jpeg" // ex.: "images/professora.jpg"
   },
@@ -49,7 +49,8 @@ const conteudo = {
   ],
 
   // DEPOIMENTOS REAIS — adicione somente comentários autorizados pelos alunos/responsáveis.
-  depoimentos: [ { nome: "Maria Silva", texto: "ABC by English é uma escola maravilhosa! A Teacher Larissa é uma pessoa incrível, muito dedicada, atenciosa, amorosa e apaixonada pelo que faz. É nítido o carinho que ela tem pelos alunos e o quanto se preocupa com a evolução de cada um. A escola mudou minha vida! Aprendi muito, evoluí demais e consegui destravar minha fala. Sou muito grata por todo o carinho e dedicação.", relacao: "Aluna" },
+  depoimentos: [ { nome: "Bianca Fortes", texto: "ABC by English é uma escola maravilhosa! A Teacher Larissa é uma pessoa incrível, muito dedicada, atenciosa, amorosa e apaixonada pelo que faz. É nítido o carinho que ela tem pelos alunos e o quanto se preocupa com a evolução de cada um. A escola mudou minha vida! Aprendi muito, evoluí demais e consegui destravar minha fala. Sou muito grata por todo o carinho e dedicação.", relacao: "Aluna" },
+    { nome: "Kleysson Alves", texto: "Estudar na ABC by English tem sido uma experiência muito especial para mim. Gosto muito da forma como a Teacher Larissa ensina, sempre com muita paciência, atenção e dedicação. Dá para perceber o quanto ela ama o que faz e se importa de verdade com o aprendizado dos alunos. A cada aula, sinto que estou evoluindo e ganhando mais confiança com o inglês. O que mais gosto é de me sentir à vontade para perguntar, errar e aprender, sem medo ou vergonha. Ainda tenho muito a aprender, mas fico muito feliz em perceber o meu progresso. Eu sou muito grato por todo o incentivo, carinho e por tornar esse processo de aprendizagem mais leve e prazeroso. 🎓🚀", relacao: "Aluno" },
 
     // Exemplo de estrutura: { nome: "Nome autorizado", texto: "Depoimento real", relacao: "Aluno(a)" }
   ],
@@ -59,6 +60,6 @@ const conteudo = {
     texto: "Venha conhecer nossos cursos! Fale com a professora e tire todas as suas dúvidas.",
     whatsappNumero: "55 35 9840-9319", // ex.: "5535 " (55 + DDD + número, só números)
     instagram: "https://www.instagram.com/abcbyenglish/",
-    mensagemWhatsApp: "Olá! Conheci o ABC By English pelo site e gostaria de saber mais sobre os cursos de inglês online para crianças. Poderia me passar mais informações?"
+    mensagemWhatsApp: "Olá! Conheci o ABC By English pelo site e gostaria de saber mais sobre o curso de inglês online para crianças. Poderia me passar mais informações?"
   }
 };
