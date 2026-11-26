@@ -482,23 +482,22 @@ nav {
 }
 
 .links-legais {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-
-  font-size: .88rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 30px 0 15px;
+    text-align: right;
 }
 
 .links-legais a {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+    color: #17245C;
+    text-decoration: none;
 }
 
 .links-legais a:hover {
-  color: #F2A7B8;
+    text-decoration: underline;
 }
 
 /* WHATSAPP FLUTUANTE */
@@ -851,7 +850,9 @@ nav {
     white-space: pre-line;
 }
 .botao-voltar {
-    display: inline-block;
+    display: block;
+    width: fit-content;
+    margin: 30px 0 20px auto;
     background-color: #17245C;
     color: #FFFFFF;
     text-decoration: none;
