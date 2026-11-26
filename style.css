@@ -275,6 +275,7 @@ nav {
 
 .sec {
   padding: 72px 6%;
+ 
 }
 
 .sec h2 {
@@ -300,6 +301,7 @@ nav {
   gap: 22px;
   max-width: 1120px;
   margin: 0 auto;
+
 }
 
 .card {
@@ -351,6 +353,11 @@ nav {
 
   background-position: center;
   background-size: cover;
+}
+.foto-professora {
+  min-height: 280px;
+  aspect-ratio: 4 / 5;
+  background-position: center 24%;
 }
 
 /* ETIQUETAS */
@@ -655,121 +662,90 @@ nav {
 }
 
 
-/* IMAGENS: enquadramento consistente e responsivo */
-.foto {
-  min-height: 190px;
-  aspect-ratio: 16 / 10;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+/* IMAGENS E DEPOIMENTOS */
+.marca img {
+  padding: 3px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.10);
 }
+.bandeira-curso {
+  display: block;
+  width: min(100%, 260px);
+  height: 130px;
+  margin: 0 auto 18px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  border: 1px solid rgba(21,30,79,.14);
+}
+.feedback-section { background: var(--fundo); }
+.feedback-wrap { max-width: 1120px; margin: 0 auto; text-align: center; }
+.feedback-intro { margin: -18px auto 28px; }
+.depoimentos-grade { text-align: left; }
+.depoimento-card { position: relative; padding-top: 28px; }
+.depoimento-aspas { color: var(--destaque); font: 800 3rem/1 Georgia, serif; }
+.depoimento-card strong, .depoimento-card .small { display: block; margin-top: 12px; }
+.depoimento-vazio { grid-column: 1 / -1; text-align: center; border-style: dashed; }
+
+/* RESPEITA AUTOMATICAMENTE O TEMA DO DISPOSITIVO */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fundo: #10182b;
+    --texto: #e8edf8;
+    --superficie: #19243b;
+    --superficie-alt: #131f35;
+    --linha: rgba(220,230,255,.15);
+  }
+  body { background: var(--fundo); color: var(--texto); }
+  .topo { background: rgba(12,20,39,.97); box-shadow: 0 2px 14px rgba(0,0,0,.35); }
+  .marca, .topo nav a, .burger { color: #f5f7ff; }
+  .hero { background: linear-gradient(135deg, #111b33 55%, #202c49); }
+  .hero h1, .sec h2, .card h3 { color: #f2f5ff; }
+  .alt, .video-section { background: #151f35; }
+  .card { background: var(--superficie); color: var(--texto); border-color: var(--linha); box-shadow: 0 6px 20px rgba(0,0,0,.22); }
+  .contato { background: #10182b; }
+  .feedback-section { background: #10182b; }
+  .video-box { border: 1px solid var(--linha); }
+  .tag { background: rgba(255,110,130,.15); color: #ff9aaa; }
+  .links-legais a { color: #fff; }
+  .legal { background: #10182b; color: #e8edf8; }
+  .legal .site-header { background: #0c1427; }
+  .legal .legal-main { background: #19243b; color: #e8edf8; }
+  .legal .legal-main h1, .legal .legal-main h2 { color: #fff; }
+  .legal .notice { background: #26344f; border-color: #52688e; }
+}
+
+@media (max-width: 760px) {
+  .bandeira-curso { height: 115px; }
+  .feedback-intro { margin-top: -12px; }
+}
+/* =========================================
+   AJUSTE DAS FOTOS DA PROFESSORA E MATERIAL
+========================================= */
+
+.foto-professora,
+.foto-material {
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-color: #ffffff;
+}
+
+/* Foto da professora */
 .foto-professora {
-  min-height: 280px;
-  aspect-ratio: 4 / 5;
-  background-position: center 24%;
-}
-.foto-livro,
-.foto-curso {
-  background-position: center;
+    height: 350px;
+    min-height: 350px;
 }
 
-/* DESTAQUE PRINCIPAL COM FOTO DA PROFESSORA */
-.hero-img {
-  min-height: 420px;
-  background-position: center 28%;
-}
-.hero-img span { display: none; }
-
-/* SEÇÃO DE FEEDBACK */
-.feedback-section { background: #fff; }
-.feedback-wrap {
-  max-width: 720px;
-  margin: 0 auto;
-}
-.feedback-wrap h2 {
-  margin-bottom: 12px;
-  color: var(--principal);
-  text-align: center;
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-}
-.feedback-intro { margin-bottom: 24px; }
-.feedback-form {
-  display: grid;
-  gap: 10px;
-  padding: 28px;
-  border: 1px solid rgba(21,30,79,.10);
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 8px 26px rgba(21,30,79,.08);
-}
-.feedback-form label {
-  margin-top: 7px;
-  color: var(--principal);
-  font-weight: 800;
-}
-.feedback-form input,
-.feedback-form select,
-.feedback-form textarea {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid #d7dbea;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--texto);
-  font: inherit;
-}
-.feedback-form input:focus,
-.feedback-form select:focus,
-.feedback-form textarea:focus {
-  outline: 3px solid rgba(197,43,33,.14);
-  border-color: var(--destaque);
-}
-.feedback-form textarea { resize: vertical; }
-.feedback-form button { justify-self: start; margin-top: 10px; }
-.feedback-aviso {
-  color: #687087;
-  font-size: .82rem;
-}
-
-/* CABEÇALHO E BOTÃO DAS PÁGINAS LEGAIS */
-.legal { min-height: 100vh; background: #fff; }
-.legal-top {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-.legal-top .legal-brand {
-  color: var(--principal);
-  font: 800 1.15rem "Quicksand", sans-serif;
-  text-decoration: none;
-}
-.legal-top > a:last-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border: 2px solid var(--principal);
-  border-radius: 999px;
-  background: var(--principal);
-  color: #fff;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform .2s, background .2s;
-}
-.legal-top > a:last-child:hover {
-  transform: translateY(-2px);
-  background: var(--destaque);
-  border-color: var(--destaque);
-}
-.legal footer { margin-top: 24px; }
-
-@media (max-width: 600px) {
-  .hero-img { min-height: 330px; }
-  .foto-professora { min-height: 240px; }
-  .feedback-form { padding: 20px; }
-  .feedback-form button { width: 100%; }
-  .legal-top { padding: 14px 5%; }
-  .legal-top .legal-brand { font-size: .95rem; }
-  .legal-top > a:last-child { padding: 9px 13px; font-size: .88rem; }
+.foto-material {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #ffffff;
 }

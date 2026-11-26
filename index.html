@@ -64,6 +64,7 @@
       class="burger"
       aria-label="Abrir menu"
       aria-expanded="false"
+      onclick="document.body.classList.toggle('menu-aberto'); this.setAttribute('aria-expanded', document.body.classList.contains('menu-aberto'))"
     >
       ☰
     </button>
@@ -75,6 +76,8 @@
       <a href="#materiais">Materiais</a>
 
       <a href="#cursos">Cursos</a>
+
+      <a href="#feedback">Depoimentos</a>
 
       <a href="#video">Apresentação</a>
 
@@ -180,6 +183,20 @@
 
 
     <!-- ==============================================
+         DEPOIMENTOS DE ALUNOS
+         ============================================== -->
+
+    <section id="feedback" class="sec feedback-section">
+      <div class="feedback-wrap">
+        <p class="sobretitulo">EXPERIÊNCIAS REAIS</p>
+        <h2>O que nossos alunos dizem</h2>
+        <p class="feedback-intro">Confira relatos de quem já estudou com a ABC By English.</p>
+        <div id="listaDepoimentos" class="grade depoimentos-grade" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
          VÍDEO DE APRESENTAÇÃO
          ============================================== -->
 
@@ -232,32 +249,6 @@
 
       </div>
 
-    </section>
-
-    <!-- AVALIAÇÃO E FEEDBACK -->
-    <section id="feedback" class="sec feedback-section">
-      <div class="feedback-wrap">
-        <p class="sobretitulo">SUA OPINIÃO É IMPORTANTE</p>
-        <h2>Conte como foi sua experiência</h2>
-        <p class="centro feedback-intro">Deixe sua avaliação ou envie uma sugestão para a Teacher Larissa.</p>
-        <form id="feedbackForm" class="feedback-form">
-          <label for="feedbackNome">Seu nome</label>
-          <input id="feedbackNome" name="nome" type="text" maxlength="80" placeholder="Como podemos chamar você?" required>
-          <label for="feedbackNota">Sua avaliação</label>
-          <select id="feedbackNota" name="nota" required>
-            <option value="">Selecione uma nota</option>
-            <option value="5 estrelas">★★★★★ — Excelente</option>
-            <option value="4 estrelas">★★★★ — Muito bom</option>
-            <option value="3 estrelas">★★★ — Bom</option>
-            <option value="2 estrelas">★★ — Pode melhorar</option>
-            <option value="1 estrela">★ — Precisa melhorar</option>
-          </select>
-          <label for="feedbackMensagem">Comentário ou sugestão</label>
-          <textarea id="feedbackMensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Escreva sua opinião..." required></textarea>
-          <button class="btn" type="submit">Enviar feedback pelo WhatsApp</button>
-          <p class="feedback-aviso">Ao enviar, o WhatsApp será aberto com sua mensagem pronta. Ela só será enviada quando você confirmar no aplicativo.</p>
-        </form>
-      </div>
     </section>
 
 

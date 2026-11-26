@@ -1,0 +1,9 @@
+ABC BY ENGLISH — ATUALIZAÇÕES
+
+1) Bandeira dos Estados Unidos: imagens/bandeira-estados-unidos.png.
+2) A seção Materiais agora apresenta o texto da coleção de 10 livros separado da imagem.
+3) A seção Feedback foi convertida em Depoimentos de Alunos. Para incluir relatos reais, edite o array depoimentos em conteudo.js. Só publique depoimentos com autorização do aluno ou responsável.
+4) O site detecta automaticamente a preferência de tema claro/escuro do aparelho. Não existe botão de alternância. A logo fica sobre uma base branca para continuar legível nos dois temas.
+5) Para atualizar o Netlify: substitua os arquivos no repositório local, faça Commit no GitHub Desktop e clique em Push origin. O Netlify publica a alteração automaticamente.
+
+IMPORTANTE: revise os textos e dados de contato antes de publicar.

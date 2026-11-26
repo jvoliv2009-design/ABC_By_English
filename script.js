@@ -31,23 +31,12 @@ const esc = valor =>
     "'": '&#39;'
   })[caractere]);
 
-const foto = imagem => {
-  const classe = imagem?.includes('foto-professora')
-    ? ' foto-professora'
-    : imagem?.includes('foto-livro')
-      ? ' foto-livro'
-      : imagem?.includes('foto-curso')
-        ? ' foto-curso'
-        : '';
-
-  return `
-    <div class="foto${classe}"
-      ${imagem ? `style="background-image:url('${esc(imagem)}')"` : ''}
-      role="img"
-      aria-label="Imagem ilustrativa do ABC By English">
-    </div>
-  `;
-};
+const foto = (imagem, classe = '') => `
+  <div class="foto ${classe}"
+    ${imagem ? `style="background-image:url('${esc(imagem)}')"` : ''}
+    aria-label="Espaço para imagem">
+  </div>
+`;
 
 // ------------------------------------------------------
 // IDENTIDADE E LOGO
@@ -90,8 +79,8 @@ if (c.imagemDestaque) {
 
   imagem.onload = () => {
     hero.style.backgroundImage =
-      `linear-gradient(rgba(15,25,65,.04), rgba(15,25,65,.04)), url("${c.imagemDestaque}")`;
-    hero.style.backgroundPosition = 'center 28%';
+      `url("${c.imagemDestaque}")`;
+
     $('heroPlaceholder').hidden = true;
   };
 
@@ -106,7 +95,7 @@ $('histTitulo').textContent = c.historia.titulo;
 
 $('histBlocos').innerHTML =
   (c.historia.foto
-    ? `<div class="card">${foto(c.historia.foto)}</div>`
+   ? `<div class="card">${foto(c.historia.foto, 'foto-professora')}</div>`
     : '') +
 
   (c.historia.blocos || []).map(bloco => `
@@ -123,12 +112,20 @@ $('histBlocos').innerHTML =
 $('listaMateriais').innerHTML =
   (c.materiais || []).map(material => `
     <article class="card">
-      ${foto(material.imagem)}
+      <img
+  class="foto-material"
+  src="${esc(material.imagem)}"
+  alt="Coleção de material didático"
+>
 
       <h3>${esc(material.nome)}</h3>
 
-      ${material.descricao ? `<p>${esc(material.descricao)}</p>` : ''}
-      ${material.contribuicao ? `<p class="small"><strong>Como contribui:</strong> ${esc(material.contribuicao)}</p>` : ''}
+      <p>${esc(material.descricao)}</p>
+
+      <p class="small">
+        <strong>Como contribui:</strong>
+        ${esc(material.contribuicao)}
+      </p>
     </article>
   `).join('');
 
@@ -141,6 +138,7 @@ $('listaCursos').innerHTML =
     <article class="card">
       ${foto(curso.imagem)}
 
+      ${curso.bandeira ? `<img class="bandeira-curso" src="${esc(curso.bandeira)}" alt="Bandeira dos Estados Unidos" loading="lazy">` : ''}
       <h3>${esc(curso.nome)}</h3>
 
       <span class="tag">
@@ -168,6 +166,29 @@ $('listaCursos').innerHTML =
       </a>
     </article>
   `).join('');
+
+// ------------------------------------------------------
+// DEPOIMENTOS — somente relatos reais e autorizados
+// ------------------------------------------------------
+const listaDepoimentos = $('listaDepoimentos');
+const depoimentos = Array.isArray(c.depoimentos) ? c.depoimentos : [];
+if (depoimentos.length) {
+  listaDepoimentos.innerHTML = depoimentos.map(item => `
+    <article class="card depoimento-card">
+      <div class="depoimento-aspas" aria-hidden="true">“</div>
+      <p>${esc(item.texto)}</p>
+      <strong>${esc(item.nome)}</strong>
+      ${item.relacao ? `<span class="small">${esc(item.relacao)}</span>` : ''}
+    </article>
+  `).join('');
+} else {
+  listaDepoimentos.innerHTML = `
+    <article class="card depoimento-vazio">
+      <h3>Seu depoimento pode aparecer aqui!</h3>
+      <p>Esta área será preenchida com opiniões reais de alunos e responsáveis, sempre com autorização.</p>
+    </article>
+  `;
+}
 
 // ------------------------------------------------------
 // CONTATO
@@ -220,21 +241,15 @@ document.querySelectorAll('[data-zap]').forEach(botao => {
 
 const menu = document.querySelector('.burger');
 
-if (menu) {
-  menu.addEventListener('click', () => {
-    const aberto = document.body.classList.toggle('menu-aberto');
-    menu.setAttribute('aria-expanded', String(aberto));
-    menu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-  });
+menu.addEventListener('click', () => {
+  document.body.classList.toggle('menu-aberto');
+});
 
-  document.querySelectorAll('.topo nav a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.body.classList.remove('menu-aberto');
-      menu.setAttribute('aria-expanded', 'false');
-      menu.setAttribute('aria-label', 'Abrir menu');
-    });
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.body.classList.remove('menu-aberto');
   });
-}
+});
 
 // ------------------------------------------------------
 // ANIMAÇÕES AO ROLAR A PÁGINA
@@ -269,32 +284,3 @@ if ('IntersectionObserver' in window) {
     elemento.classList.add('on');
   });
 }
-
-
-/* ------------------------------------------------------
-   FEEDBACK — prepara a mensagem para envio pelo WhatsApp
------------------------------------------------------- */
-const feedbackForm = $('feedbackForm');
-
-if (feedbackForm) {
-  feedbackForm.addEventListener('submit', event => {
-    event.preventDefault();
-
-    if (!numero) {
-      alert('Configure o número do WhatsApp no arquivo conteudo.js.');
-      return;
-    }
-
-    const nome = $('feedbackNome').value.trim();
-    const nota = $('feedbackNota').value;
-    const mensagem = $('feedbackMensagem').value.trim();
-
-    const texto = `Olá! Gostaria de deixar um feedback sobre o ABC By English.\n\nNome: ${nome}\nAvaliação: ${nota}\nComentário: ${mensagem}`;
-    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-}
-
-/* Ano automático nas páginas legais */
-const ano = $('year');
-if (ano) ano.textContent = new Date().getFullYear();
