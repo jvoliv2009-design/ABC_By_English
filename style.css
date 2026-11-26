@@ -734,9 +734,38 @@ nav {
 }
 
 /* Foto da professora */
+
+  /* Foto da professora */
+.card-professora {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    overflow: hidden;
+}
+
 .foto-professora {
-    height: 350px;
-    min-height: 350px;
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    max-height: 430px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 14px;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+    .card-professora {
+        padding: 12px;
+    }
+
+    .foto-professora {
+        width: 100%;
+        max-width: 280px;
+        max-height: 360px;
+    }
 }
 
 .foto-material {
@@ -748,4 +777,53 @@ nav {
     margin: 0 auto;
     border-radius: 12px;
     background: #ffffff;
+}
+/* =========================================
+   CORREÇÃO DE TEXTO NO MODO ESCURO
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    body {
+        color: #F1F3F8 !important;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    p, span, li, label, strong,
+    small, .small, a {
+        color: #F1F3F8 !important;
+    }
+
+    .card,
+    article.card,
+    section,
+    .hero,
+    .contato,
+    .video-container {
+        color: #F1F3F8 !important;
+    }
+
+    .card p,
+    .card h3,
+    .card h2,
+    .card strong {
+        color: #F1F3F8 !important;
+    }
+
+    input,
+    textarea,
+    select {
+        background-color: #252A38 !important;
+        color: #FFFFFF !important;
+        border-color: #50576A !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #C2C7D2 !important;
+    }
+
+    a {
+        color: #F1F3F8 !important;
+    }
 }

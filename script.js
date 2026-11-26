@@ -95,7 +95,13 @@ $('histTitulo').textContent = c.historia.titulo;
 
 $('histBlocos').innerHTML =
   (c.historia.foto
-   ? `<div class="card">${foto(c.historia.foto, 'foto-professora')}</div>`
+   ? `<div class="card card-professora">
+    <img
+      class="foto-professora"
+      src="${esc(c.historia.foto)}"
+      alt="Professora Larissa, da ABC By English"
+    >
+  </div>`
     : '') +
 
   (c.historia.blocos || []).map(bloco => `
