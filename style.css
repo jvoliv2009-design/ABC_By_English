@@ -855,7 +855,7 @@ nav {
     display: block;
     width: fit-content;
     margin: 30px 0 20px auto;
-    background-color: #17245C;
+    background-color: rgb(255, 255, 255);
     color: #FFFFFF;
     text-decoration: none;
     padding: 12px 24px;
