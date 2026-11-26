@@ -618,6 +618,8 @@ nav {
 
   .burger {
     display: block;
+    color: #17245C !important;
+
   }
 
   .topo nav {
@@ -847,4 +849,20 @@ nav {
 }
 .texto-metodologia {
     white-space: pre-line;
+}
+.botao-voltar {
+    display: inline-block;
+    background-color: #17245C;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.botao-voltar:hover {
+    background-color: #6C8EBF;
+    transform: translateY(-2px);
 }
