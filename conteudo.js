@@ -6,9 +6,9 @@ const conteudo = {
   marca: "ABC By English",
   logo: "imagens/logo.jpeg",
   frasePrincipal: "Aprender inglês é algo importantíssimo, leve e capaz de transformar o seu futuro!",
-  descricaoPrincipal: "Aulas de inglês 100% online para crianças a partir de 9 anos, adolescentes e adultos, com uma proposta de aprendizado envolvente e educativo.",
+  descricaoPrincipal: "Aulas de inglês 100% online para crianças a partir de 8 anos, adolescentes e adultos, com uma proposta de aprendizado envolvente e educativo.",
   modalidade: "Aulas 100% online",
-  idadeMinima: 9,
+  idadeMinima: 8,
   imagemDestaque: "imagens/foto-principal.jpeg", // adicione aqui uma imagem de destaque quando desejar
 
   // CORES — troque pelos tons exatos do Instagram (códigos hexadecimais)
@@ -20,11 +20,12 @@ const conteudo = {
   },
 
   historia: {
-    titulo: "Sobre nós",
+    titulo: "ABC-By-English",
     blocos: [
-      { titulo: "Quem é a professora", texto: "Sou a Teacher Larissa: Tenho mais 10 anos de experiência, estudei na Califórnia, formada em Administração com CAE. Assumi a ABC by English em 2022 para ensinar inglês de forma natural, prazerosa e transformadora." },
-      { titulo: "Como surgiu o ABC By English", texto: "A ABC by English nasceu em 2008, do sonho de mãe e filha de transformar vidas com o inglês. Em 2022 assumi a escola com metodologia própria, mais natural e eficiente. Hoje é uma história de família, escrita por cada aluno." },
-      { titulo: "Missão", texto: "Oferecer um ensino de língua inglesa de qualidade, acessível e significativo, promovendo o desenvolvimento dos alunos por meio de uma educação comprometida, humanizada e eficiente." },
+      { titulo: "Sobre mim", texto: "Prazer, sou a Teacher Larissa! Sou esposa, mãe, empresária e apaixonada pelo ensino de inglês.\n Cursei o ensino médio na Califórnia, nos Estados Unidos, sou formada em Administração de Empresas, possuo certificação internacional CAE e mais de 10 anos de experiência no ensino da língua inglesa.\n Em 2022, assumi a ABC by English, escola fundada em 2008, implementando uma metodologia própria de ensino. \nMeu propósito é transformar o aprendizado do inglês em uma experiência natural, prazerosa e eficaz, desenvolvendo a confiança e a autonomia de cada aluno." },
+      { titulo: "Nossa História", texto: "Um sonho que começou em 2008.\n A ABC by English nasceu de um sonho compartilhado entre mãe e filha: transformar vidas por meio do ensino de inglês.\nEm 2022, sob a direção da Teacher Larissa, a escola iniciou uma nova etapa, com uma metodologia própria, tornando o aprendizado mais natural, dinâmico e eficiente. \nUma história de família, dedicação e conquistas, que continua sendo escrita por cada um dos nossos alunos." },
+      { titulo: "Nossa Missão, Visão e Valores", texto: "Missão: Oferecer um ensino de inglês de qualidade, acessível e humanizado, transformando vidas por meio da educação. \n\nVisão: Ser referência no ensino de inglês, destacando-se pela excelência, inovação e compromisso com os resultados dos alunos.\n\n Valores: Comprometimento, qualidade, respeito, responsabilidade, acolhimento, confiança e evolução contínua." },
+      { titulo: "Sobre o curso", texto: "Aprenda inglês de forma natural, prática e eficiente! Nosso curso é 100% on-line e ao vivo, com aulas individuais ou em pequenos grupos, duas ou três vezes por semana, para crianças, adolescentes e adultos. \nCom uma metodologia própria, baseada na repetição, na associação de vocabulário e na construção de frases, desenvolvemos a conversação desde o início, incentivando a confiança e a autonomia no idioma.\n Já são dezenas de alunos formados e fluentes!" },
       { titulo: "Metodologia", texto: "Nossa metodologia é inspirada no processo de como aprendemos a língua materna.\n\nRepetição: Repetir diversas vezes até o conteúdo ser absorvido.\n\nAssociação: Associar o conteúdo a coisas do seu dia a dia.\n\nConstrução: Construir novas frases com o que você aprendeu." }
     ],
     foto: "imagens/foto-professora.jpeg" // ex.: "images/professora.jpg"
@@ -32,7 +33,7 @@ const conteudo = {
 
   // MATERIAIS — copie um bloco { } para adicionar; apague para remover
   materiais: [
-    { nome: "Coleção de material didático", imagem: "imagens/foto-livro.jpeg", descricao: "Uma coleção de 10 livros, organizada de forma progressiva para acompanhar a evolução do aluno ao longo do curso.", contribuicao: "Os conteúdos avançam gradualmente e ajudam o aluno a desenvolver suas habilidades em inglês." },
+    { nome: "Coleção de material didático", imagem: "imagens/foto-livro.jpeg", descricao: "Nosso material didático é composto por uma coleção de 10 livros, organizados de forma progressiva para acompanhar a evolução do aluno. \nInspirado na aquisição natural da linguagem, nosso método trabalha a repetição, a associação de vocabulário e a construção de frases, desenvolvendo segurança, autonomia e confiança para falar inglês.", contribuicao: "Os conteúdos avançam gradualmente e ajudam o aluno a desenvolver suas habilidades em inglês." },
 
   ],
 
@@ -40,10 +41,10 @@ const conteudo = {
   cursos: [
     {
       nome: "ingles",
-      imagem: "imagens/bandeira-estados-unidos.png",
+      imagem: "imagens/foto-curso.jpeg",
       
-      descricao: "O curso de inglês da ABC by English é 100% online e ao vivo, com metodologia própria, prática e eficiente, que transforma o aprendizado em um processo natural, progressivo e prazeroso. As aulas podem ser 2 ou 3 vezes por semana, individuais ou em pequenos grupos. É voltado para crianças, adolescentes e adultos que desejam aprender inglês de forma sólida e eficaz. A metodologia funciona como uma verdadeira alfabetização de um segundo idioma: começa com palavras e expressões do dia a dia, amplia o vocabulário com contextos reais, ensina a formar frases, incentiva a conversação desde o início e desenvolve a autonomia para pensar em inglês.  alunos já se tornaram fluentes com os nossos resultados!",
-      idade: "A partir de 9 anos",
+      descricao: "Curso de Inglês A partir de 8 anos \n• 100% on-line e ao vivo \n O curso de inglês da ABC by English conta com uma metodologia própria, prática e eficiente, que transforma o aprendizado em um processo natural, progressivo e prazeroso. \nAs aulas são realizadas duas ou três vezes por semana, de forma individual ou em pequenos grupos.\n O curso é destinado a crianças, adolescentes e adultos que desejam aprender inglês de maneira sólida e eficaz. \nNossa metodologia funciona como uma verdadeira alfabetização em um segundo idioma, inspirada no processo natural de aquisição da língua materna.\n Por meio da repetição, da associação de vocabulário a situações reais e da construção de frases, o aluno desenvolve a capacidade de se comunicar desde o início, adquirindo gradativamente confiança, autonomia e fluência para pensar e se expressar em inglês.\n Dezenas de alunos já concluíram o nosso curso e conquistaram a fluência no idioma, demonstrando a eficácia da nossa metodologia.\n Agende uma aula experimental, conheça nossa metodologia e solicite o valor do investimento.",
+      idade: "A partir de 8 anos",
       informacoes: "Valores, horários e duração: a combinar com a professora." // edite quando quiser
     },
   ],

@@ -31,13 +31,9 @@ const esc = valor =>
     "'": '&#39;'
   })[caractere]);
 
-const foto = (imagem, classe = '') => `
-  <div class="foto ${classe}"
-    ${imagem ? `style="background-image:url('${esc(imagem)}')"` : ''}
-    aria-label="Espaço para imagem">
-  </div>
-`;
-
+const foto = (imagem, classe = '') => imagem
+  ? `<img class="foto ${classe}" src="${esc(imagem)}" alt="Imagem do curso" loading="lazy">`
+  : '';
 // ------------------------------------------------------
 // IDENTIDADE E LOGO
 // ------------------------------------------------------
@@ -71,6 +67,8 @@ $('selo2').textContent =
 
 $('frase').textContent = c.frasePrincipal;
 $('desc').textContent = c.descricaoPrincipal;
+$('frase').classList.add('texto-formatado');
+$('desc').classList.add('texto-formatado');
 
 const hero = $('heroImg');
 
@@ -107,7 +105,7 @@ $('histBlocos').innerHTML =
   (c.historia.blocos || []).map(bloco => `
     <article class="card">
       <h3>${esc(bloco.titulo)}</h3>
-      <p class="${bloco.titulo.toLowerCase() === 'metodologia' ? 'texto-metodologia' : ''}">${esc(bloco.texto)}</p>
+    <p class="texto-formatado">${esc(bloco.texto)}</p>
     </article>
   `).join('');
 
@@ -126,9 +124,9 @@ $('listaMateriais').innerHTML =
 
       <h3>${esc(material.nome)}</h3>
 
-      <p>${esc(material.descricao)}</p>
+     <p class="texto-formatado">${esc(material.descricao)}</p>
 
-      <p class="small">
+      <p class="small texto-formatado">
         <strong>Como contribui:</strong>
         ${esc(material.contribuicao)}
       </p>
@@ -151,15 +149,14 @@ $('listaCursos').innerHTML =
         ${esc(curso.idade)} · Online
       </span>
 
-      <p>${esc(curso.descricao)}</p>
-
+      <p class="texto-formatado">${esc(curso.descricao)}</p>
       <ul>
         ${(curso.conteudos || []).map(item =>
           `<li>${esc(item)}</li>`
         ).join('')}
       </ul>
 
-      <p class="small">
+      <p class="small texto-formatado">
         ${esc(curso.informacoes)}
       </p>
 
@@ -168,7 +165,7 @@ $('listaCursos').innerHTML =
          data-curso="${esc(curso.nome)}"
          target="_blank"
          rel="noopener">
-         Tenho interesse
+        Agendar aula experimental
       </a>
     </article>
   `).join('');
@@ -182,7 +179,7 @@ if (depoimentos.length) {
   listaDepoimentos.innerHTML = depoimentos.map(item => `
     <article class="card depoimento-card">
       <div class="depoimento-aspas" aria-hidden="true">“</div>
-      <p>${esc(item.texto)}</p>
+     <p class="texto-formatado">${esc(item.texto)}</p>
       <strong>${esc(item.nome)}</strong>
       ${item.relacao ? `<span class="small">${esc(item.relacao)}</span>` : ''}
     </article>
@@ -200,11 +197,12 @@ if (depoimentos.length) {
 // CONTATO
 // ------------------------------------------------------
 
+
 $('contTitulo').textContent = c.contato.titulo;
 $('contTexto').textContent = c.contato.texto;
+$('contTexto').classList.add('texto-formatado');
 
 $('insta').href = c.contato.instagram;
-
 // ------------------------------------------------------
 // RODAPÉ
 // ------------------------------------------------------

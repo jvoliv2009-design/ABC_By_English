@@ -186,10 +186,10 @@ nav {
     var(--principal),
     #293875
   );
-
-  background-position: center;
-  background-size: cover;
-
+background-position: center;
+background-size: contain;
+background-repeat: no-repeat;
+background-color: #ffffff;
   color: #fff;
   font: 800 clamp(1.2rem, 3vw, 2rem) "Quicksand", sans-serif;
 
@@ -341,18 +341,17 @@ nav {
 
 /* ESPAÇOS PARA FOTOS DOS QUADRINHOS */
 
-.foto {
-  min-height: 155px;
-  margin: -22px -22px 18px;
 
-  background: linear-gradient(
-    135deg,
-    var(--principal),
-    var(--destaque)
-  );
-
-  background-position: center;
-  background-size: cover;
+  .foto {
+    display: block;
+    width: 100%;
+    height: 280px;
+    margin: 0 auto 20px;
+    padding: 8px;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+    border-radius: 14px;
 }
 .foto-professora {
   min-height: 280px;
@@ -715,6 +714,7 @@ nav {
     --superficie: #19243b;
     --superficie-alt: #131f35;
     --linha: rgba(220,230,255,.15);
+    
   }
   body { background: var(--fundo); color: var(--texto); }
   .topo { background: rgba(12,20,39,.97); box-shadow: 0 2px 14px rgba(0,0,0,.35); }
@@ -733,6 +733,23 @@ nav {
   .legal .legal-main { background: #19243b; color: #e8edf8; }
   .legal .legal-main h1, .legal .legal-main h2 { color: #fff; }
   .legal .notice { background: #26344f; border-color: #52688e; }
+  /* Menu do celular no modo escuro */
+.topo nav {
+    background: #0c1427;
+}
+
+.topo nav a {
+    color: #f5f7ff;
+}
+
+/* Cabeçalho das páginas legais */
+.legal-top {
+    background: #0c1427;
+}
+
+.legal-top a {
+    color: #f5f7ff;
+}
 }
 
 @media (max-width: 760px) {
@@ -800,72 +817,69 @@ nav {
    CORREÇÃO DE TEXTO NO MODO ESCURO
    ========================================= */
 
+/* AJUSTES COMPLEMENTARES DO MODO ESCURO */
 @media (prefers-color-scheme: dark) {
-
-    body {
-        color: #F1F3F8 !important;
-    }
-
-    h1, h2, h3, h4, h5, h6,
-    p, span, li, label, strong,
-    small, .small, a {
-        color: #F1F3F8 !important;
-    }
-
-    .card,
-    article.card,
-    section,
-    .hero,
-    .contato,
-    .video-container {
-        color: #F1F3F8 !important;
-    }
-
-    .card p,
-    .card h3,
-    .card h2,
-    .card strong {
-        color: #F1F3F8 !important;
-    }
 
     input,
     textarea,
     select {
-        background-color: #252A38 !important;
-        color: #FFFFFF !important;
-        border-color: #50576A !important;
+        background-color: #252A38;
+        color: #FFFFFF;
+        border-color: #50576A;
     }
 
     input::placeholder,
     textarea::placeholder {
-        color: #C2C7D2 !important;
+        color: #C2C7D2;
     }
 
-    a {
-        color: #F1F3F8 !important;
+    .hero-img {
+        color: #FFFFFF;
     }
+
+    .video-placeholder {
+        color: #FFFFFF;
+    }
+
     #materiais h2 {
     color: #17245C !important;
 }
 }
-.texto-metodologia {
+
+
+.texto-formatado {
     white-space: pre-line;
 }
 .botao-voltar {
     display: block;
     width: fit-content;
     margin: 30px 0 20px auto;
-    background-color: rgb(255, 255, 255);
-    color: #FFFFFF;
-    text-decoration: none;
     padding: 12px 24px;
+    background-color: #17245C !important;
+    color: #FFFFFF !important;
+    border: 2px solid #17245C;
     border-radius: 10px;
+    text-decoration: none;
     font-weight: bold;
     text-align: center;
-    transition: 0.3s;
 }
 
-.botao-voltar:hover {
-    background-color: #6C8EBF;
-    transform: translateY(-2px);
+.legal-main .botao-voltar {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+/* LINKS DO RODAPÉ */
+.rodape .links-legais a {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+.rodape .links-legais span {
+    color: #FFFFFF;
+}
+
+.rodape .links-legais a:hover {
+    color: #F2A7B8 !important;
+    text-decoration: underline;
 }
