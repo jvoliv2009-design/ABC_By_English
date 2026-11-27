@@ -883,3 +883,43 @@ background-color: #ffffff;
     color: #F2A7B8 !important;
     text-decoration: underline;
 }
+
+/* =========================================
+   CORREÇÃO FINAL — TEXTOS NO MODO ESCURO
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    /* Textos principais e descrições */
+    main p,
+    main li {
+        color: #E8EDF8 !important;
+    }
+
+    /* Dois selos da apresentação principal */
+    .selos span {
+        color: #FFFFFF !important;
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #F0808A;
+    }
+
+    /* Descrições dos cards */
+    .card p,
+    .card li,
+    .feedback-intro {
+        color: #E8EDF8 !important;
+    }
+
+    /* Textos menores */
+    .small {
+        color: #DCE3F2 !important;
+        opacity: 1;
+    }
+
+    /* Preserva a cor dos botões */
+    .btn,
+    .btn.zap,
+    .btn-instagram {
+        color: #FFFFFF !important;
+    }
+}
