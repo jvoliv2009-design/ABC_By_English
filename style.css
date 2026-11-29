@@ -923,3 +923,23 @@ background-color: #ffffff;
         color: #FFFFFF !important;
     }
 }
+
+/* FRASE SECUNDÁRIA DA APRESENTAÇÃO */
+
+.hero .hero-subtitulo {
+    margin-top: 16px;
+    margin-bottom: 0;
+    color: var(--destaque);
+    font-family: "Quicksand", sans-serif;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* FRASE SECUNDÁRIA NO MODO ESCURO */
+
+@media (prefers-color-scheme: dark) {
+    .hero .hero-subtitulo {
+        color: #FF8292 !important;
+    }
+}

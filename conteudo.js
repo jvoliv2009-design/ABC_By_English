@@ -5,8 +5,9 @@
 const conteudo = {
   marca: "ABC By English",
   logo: "imagens/logo.jpeg",
-  frasePrincipal: "Aprender inglês é algo importantíssimo, leve e capaz de transformar o seu futuro!",
-  descricaoPrincipal: "Aulas de inglês 100% online para crianças a partir de 8 anos, adolescentes e adultos, com uma proposta de aprendizado envolvente e educativo.",
+  frasePrincipal: "Aprenda inglês. Amplie seus horizontes.",
+  fraseSecundaria: "Transforme o seu futuro.",
+  descricaoPrincipal: "Descubra uma maneira natural, dinâmica e eficiente de aprender inglês, com metodologia própria e aulas personalizadas para crianças, adolescentes e adultos.",
   modalidade: "Aulas 100% online",
   idadeMinima: 8,
   imagemDestaque: "imagens/foto-principal.jpeg", // adicione aqui uma imagem de destaque quando desejar
@@ -26,7 +27,6 @@ const conteudo = {
       { titulo: "Nossa História", texto: "Um sonho que começou em 2008.\n A ABC by English nasceu de um sonho compartilhado entre mãe e filha: transformar vidas por meio do ensino de inglês.\nEm 2022, sob a direção da Teacher Larissa, a escola iniciou uma nova etapa, com uma metodologia própria, tornando o aprendizado mais natural, dinâmico e eficiente. \nUma história de família, dedicação e conquistas, que continua sendo escrita por cada um dos nossos alunos." },
       { titulo: "Nossa Missão, Visão e Valores", texto: "Missão: Oferecer um ensino de inglês de qualidade, acessível e humanizado, transformando vidas por meio da educação. \n\nVisão: Ser referência no ensino de inglês, destacando-se pela excelência, inovação e compromisso com os resultados dos alunos.\n\n Valores: Comprometimento, qualidade, respeito, responsabilidade, acolhimento, confiança e evolução contínua." },
       { titulo: "Sobre o curso", texto: "Aprenda inglês de forma natural, prática e eficiente! Nosso curso é 100% on-line e ao vivo, com aulas individuais ou em pequenos grupos, duas ou três vezes por semana, para crianças, adolescentes e adultos. \nCom uma metodologia própria, baseada na repetição, na associação de vocabulário e na construção de frases, desenvolvemos a conversação desde o início, incentivando a confiança e a autonomia no idioma.\n Já são dezenas de alunos formados e fluentes!" },
-      { titulo: "Metodologia", texto: "Nossa metodologia é inspirada no processo de como aprendemos a língua materna.\n\nRepetição: Repetir diversas vezes até o conteúdo ser absorvido.\n\nAssociação: Associar o conteúdo a coisas do seu dia a dia.\n\nConstrução: Construir novas frases com o que você aprendeu." }
     ],
     foto: "imagens/foto-professora.jpeg" // ex.: "images/professora.jpg"
   },

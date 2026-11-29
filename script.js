@@ -64,8 +64,9 @@ logo.src = c.logo || 'assets/img/logo-abc.png';
 $('selo1').textContent = c.modalidade;
 $('selo2').textContent =
   `Para crianças a partir de ${c.idadeMinima} anos`;
-
+  
 $('frase').textContent = c.frasePrincipal;
+$('fraseSecundaria').textContent = c.fraseSecundaria || '';
 $('desc').textContent = c.descricaoPrincipal;
 $('frase').classList.add('texto-formatado');
 $('desc').classList.add('texto-formatado');
