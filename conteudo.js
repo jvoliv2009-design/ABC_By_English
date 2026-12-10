@@ -40,7 +40,7 @@ const conteudo = {
   // CURSOS — copie um bloco { } para adicionar; apague para remover
   cursos: [
     {
-      nome: "ingles",
+      nome: "Inglês",
       imagem: "imagens/foto-curso.jpeg",
       
       descricao: "Curso de Inglês A partir de 8 anos \n• 100% on-line e ao vivo \n O curso de inglês da ABC by English conta com uma metodologia própria, prática e eficiente, que transforma o aprendizado em um processo natural, progressivo e prazeroso. \nAs aulas são realizadas duas ou três vezes por semana, de forma individual ou em pequenos grupos.\n O curso é destinado a crianças, adolescentes e adultos que desejam aprender inglês de maneira sólida e eficaz. \nNossa metodologia funciona como uma verdadeira alfabetização em um segundo idioma, inspirada no processo natural de aquisição da língua materna.\n Por meio da repetição, da associação de vocabulário a situações reais e da construção de frases, o aluno desenvolve a capacidade de se comunicar desde o início, adquirindo gradativamente confiança, autonomia e fluência para pensar e se expressar em inglês.\n Dezenas de alunos já concluíram o nosso curso e conquistaram a fluência no idioma, demonstrando a eficácia da nossa metodologia.\n Agende uma aula experimental, conheça nossa metodologia e solicite o valor do investimento.",

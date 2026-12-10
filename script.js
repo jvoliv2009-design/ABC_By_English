@@ -63,7 +63,7 @@ logo.src = c.logo || 'assets/img/logo-abc.png';
 
 $('selo1').textContent = c.modalidade;
 $('selo2').textContent =
-  `Para crianças a partir de ${c.idadeMinima} anos`;
+  `A partir de ${c.idadeMinima} anos`;
   
 $('frase').textContent = c.frasePrincipal;
 $('fraseSecundaria').textContent = c.fraseSecundaria || '';
@@ -208,8 +208,10 @@ $('insta').href = c.contato.instagram;
 // RODAPÉ
 // ------------------------------------------------------
 
-$('rodape').textContent =
-  `© ${new Date().getFullYear()} ${c.marca} · Todos os direitos reservados.`;
+$('rodape').innerHTML =
+  `© ${new Date().getFullYear()} ${c.marca} · Todos os direitos reservados.
+  <br>
+  <span class="credito-desenvolvedor">Desenvolvido por João Vitor</span>`;
 
 // ------------------------------------------------------
 // WHATSAPP
