@@ -61,6 +61,6 @@ const conteudo = {
     texto: "Venha conhecer nossos cursos! Fale com a professora e tire todas as suas dúvidas.",
     whatsappNumero: "55 35 9840-9319", // ex.: "5535 " (55 + DDD + número, só números)
     instagram: "https://www.instagram.com/abcbyenglish/",
-    mensagemWhatsApp: "Olá! Conheci o ABC By English pelo site e gostaria de saber mais sobre o curso de inglês online para crianças. Poderia me passar mais informações?"
+    mensagemWhatsApp: "Olá! Conheci o ABC By English pelo site e gostaria de saber mais sobre o curso de inglês online. Poderia me passar mais informações?"
   }
 };
